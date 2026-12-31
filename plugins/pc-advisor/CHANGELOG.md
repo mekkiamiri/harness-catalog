@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Auctions: Agorastore, Enchères Domaine, Interencheres and Catawiki as manual sources; the listing check recognises an auction lot and adds its rules (buyer's fees, no withdrawal right, sold as is, maximum bid).
 - Costco France added as a manual source (ready-made searches + listing check; membership required).
 
 ## 0.1.0 — 2026-11-15

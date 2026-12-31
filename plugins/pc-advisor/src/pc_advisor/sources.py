@@ -77,7 +77,31 @@ SOURCES: list[Source] = [
     Source("amazon", "Amazon.fr", "https://www.amazon.fr", "manual", "manual", "FR", "mixed",
            search_hint="Filter on 'sold by Amazon' or the brand's official store, shipped by Amazon (30-day returns)."),
     Source("ebay", "eBay.fr", "https://www.ebay.fr", "manual", "manual", "EU", "used",
-           search_hint="Use eBay Money Back Guarantee; avoid direct bank transfers."),
+           search_hint="Use eBay Money Back Guarantee; avoid direct bank transfers. Auctions: filter on "
+                       "'Enchères', set your maximum before bidding, and remember shipping."),
+    # --- Auctions: no withdrawal right, buyer's fees on top, sold as is. Manual: paste the lot into the listing check ---
+    Source("agorastore", "Agorastore (public sector surplus auctions)", "https://www.agorastore.fr", "manual", "manual",
+           "FR", "used", returns="none: auction sale, no 14-day withdrawal right",
+           caution="Buyer's fees are added to the winning bid; pickup on site is often required. Ex-school or "
+                   "town hall laptops: check for a BIOS lock or a company management lock.",
+           checked="2026-11-17",
+           search_hint="Category Informatique: 'lot ordinateurs portables', 'PC portable', 'ThinkPad', 'Latitude', "
+                       "'MacBook'. Lots of several machines are cheap per unit but sold untested."),
+    Source("encheres_domaine", "Enchères Domaine (French State sales)", "https://encheres-domaine.gouv.fr", "manual",
+           "manual", "FR", "used", returns="none: auction sale",
+           caution="Mostly vehicles and furniture; IT lots are rare and sold as is. Buyer's fees apply.",
+           checked="2026-11-17", search_hint="Search 'informatique' or 'ordinateur'; check the visit dates."),
+    Source("interencheres", "Interencheres (auction houses)", "https://www.interencheres.com", "manual", "manual",
+           "FR", "used", returns="none: auction sale",
+           caution="Protected against bots (HTTP 403). Buyer's fees often 20-30% on top of the bid, plus "
+                   "shipping or pickup; liquidation lots are rarely tested.",
+           checked="2026-11-17",
+           search_hint="Category High-Tech / Informatique, or 'liquidation judiciaire informatique'. Judicial "
+                       "sales have lower fees than voluntary ones."),
+    Source("catawiki", "Catawiki", "https://www.catawiki.com", "manual", "manual", "EU", "mixed",
+           returns="per lot: read the seller's terms", caution="Protected against bots (HTTP 403). "
+           "Buyer's protection fee and shipping added; sellers are often outside France (keyboard layout).",
+           checked="2026-11-17", search_hint="Section Électronique > ordinateurs portables."),
     # --- Warehouse club: catalog is a JavaScript app with no public product feed, so manual for now ---
     Source("costco", "Costco France", "https://www.costco.fr", "manual", "manual", "FR", "new",
            returns="read on costco.fr before buying (electronics can have shorter limits than other items)",

@@ -67,6 +67,12 @@ class TestRanking(unittest.TestCase):
 
 
 class TestListing(unittest.TestCase):
+    def test_auction_listing_gets_auction_rules(self):
+        text = "Lot n°42 - PC portable Lenovo ThinkPad T14 Ryzen 5 PRO 4650U 16 Go - vente aux enchères, frais acheteur 20 %"
+        self.assertTrue(listing.analyse(text, 120, Need(min_ram_gb=16))["auction"])
+        plain = "ThinkPad T14 16 Go, 1 slot non utilisé, USB-C bidirectionnel"
+        self.assertEqual(listing.analyse(plain, 300, Need(min_ram_gb=16))["auction"], [])
+
     def test_pasted_listing(self):
         text = "Lenovo ThinkCentre M920q Tiny\ni5-8500T, 16 Go DDR4, SSD 256 Go NVMe, très bon état"
         result = listing.analyse(text, 150, Need(min_ram_gb=32))

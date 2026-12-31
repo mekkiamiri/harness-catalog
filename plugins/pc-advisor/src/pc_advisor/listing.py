@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+
 from . import checks, parse
 from .models import Need, Offer, iso
 
@@ -16,8 +18,24 @@ def analyse(text: str, price_eur: float, need: Need, url: str = "") -> dict:
     )
     relaxed = Need(**{**need.__dict__, "condition": "any", "form": "any" if need.form == "any" else need.form})
     return {"offer": offer.to_dict(), "findings": checks.check(offer, relaxed),
-            "ask_the_seller": ASK_THE_SELLER, "test_on_site": TEST_ON_SITE}
+            "ask_the_seller": ASK_THE_SELLER, "test_on_site": TEST_ON_SITE,
+            "auction": AUCTION_RULES if is_auction(text) else []}
 
+
+def is_auction(text: str) -> bool:
+    return bool(AUCTION_RE.search(text))
+
+
+
+AUCTION_RE = re.compile(r"\b(ench[eè]res?|auctions?|adjudication|adjug[ée]|mise [aà] prix|frais (acheteur|de vente)|"
+                        r"commissaire-priseur|lot n°?\s?\d+|bids?|starting bid)\b", re.IGNORECASE)
+AUCTION_RULES = [
+    "Add the buyer's fees (often 14-30%) and shipping or pickup to the bid: compare that total, not the bid.",
+    "No 14-day withdrawal right at an auction: you cannot send it back because you changed your mind.",
+    "Sold as is: check the lot description for 'non testé', missing charger, no disk or a BIOS lock.",
+    "Set your maximum before bidding (total price including fees) and do not go above it.",
+    "Ex-company or public sector machines: ask whether the management lock (Computrace, MDM) was removed.",
+]
 
 ASK_THE_SELLER = [
     "Exact CPU model, RAM amount and number of RAM slots used/free?",
